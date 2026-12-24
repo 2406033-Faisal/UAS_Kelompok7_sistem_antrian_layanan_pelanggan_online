@@ -5,7 +5,7 @@ Proyek Tugas Besar Praktikum Pemrograman Web — **Kelompok 7**
 Aplikasi web berbasis **Next.js (App Router)** dan **MySQL** untuk mengelola pengambilan nomor antrian oleh pengunjung, pemanggilan antrian oleh petugas loket, layar monitor ruang tunggu secara *real-time*, serta rekap laporan harian.
 
 ## Anggota Kelompok 7
-1. **Cecep Faisal Ahmad**
+1. **Cecep Faisal **
 2. **Yusrina Fauziyyah**
 3. **Muhamad Rojaka**
 
