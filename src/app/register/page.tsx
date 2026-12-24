@@ -10,6 +10,7 @@ export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<"petugas" | "admin">("petugas");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -41,13 +42,33 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden">
+    <div className="relative min-h-screen flex flex-col justify-between p-4 md:p-8 overflow-hidden text-white">
       <ParticleBackground />
 
-      <div className="relative z-10 w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl p-8 text-white">
+      <nav className="relative z-10 max-w-5xl w-full mx-auto flex items-center justify-between bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl px-5 py-3">
+        <Link href="/" className="font-bold text-base tracking-tight">
+          Sistem Antrian <span className="text-sky-400">Online</span>
+        </Link>
+        <div className="flex items-center gap-2 text-xs sm:text-sm">
+          <Link
+            href="/"
+            className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition"
+          >
+            Ambil Antrian
+          </Link>
+          <Link
+            href="/display"
+            className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 transition"
+          >
+            Layar Monitor
+          </Link>
+        </div>
+      </nav>
+
+      <div className="relative z-10 w-full max-w-md mx-auto my-8 bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl p-8">
         <div className="mb-6 text-center">
           <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 mb-3">
-            Sistem Antrian Online
+            Portal Staff
           </span>
           <h1 className="text-2xl font-bold tracking-tight">Buat Akun Baru</h1>
           <p className="text-sm text-slate-300 mt-1">
@@ -56,7 +77,7 @@ export default function RegisterPage() {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/20 border border-red-400/40 text-red-200 text-sm">
+          <div className="mb-4 p-3 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 text-sm">
             {error}
           </div>
         )}
@@ -72,7 +93,7 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition"
-              placeholder="Masukan Nama Lengkap"
+              placeholder="Masukkan Nama Lengkap"
             />
           </div>
 
@@ -94,15 +115,24 @@ export default function RegisterPage() {
             <label className="block text-sm font-medium text-slate-200 mb-1.5">
               Password
             </label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition"
-              placeholder="Minimal 6 karakter"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-2.5 pr-16 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition"
+                placeholder="Minimal 6 karakter"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-sky-300 hover:text-sky-200 cursor-pointer"
+              >
+                {showPassword ? "Tutup" : "Lihat"}
+              </button>
+            </div>
           </div>
 
           <div>
@@ -135,6 +165,10 @@ export default function RegisterPage() {
           </Link>
         </p>
       </div>
+
+      <footer className="relative z-10 text-center text-xs text-slate-400">
+        Sistem Antrian Layanan Pelanggan Online
+      </footer>
     </div>
   );
-}   
+}
